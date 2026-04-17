@@ -6,9 +6,21 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "httpx>=0.28.1",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.2",
     "rich>=14.3.3",
     "textual>=8.2.3",
 ]
 
 [project.scripts]
-quartr-tui = "main:run"
+quartr-tui = "main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-cov>=7.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+addopts = "--cov=app --cov=main --cov-report=term-missing --cov-fail-under=85"
